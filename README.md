@@ -2,6 +2,8 @@
 
 **面向嘉立创 EDA 专业版的硬件设计 Skill**，供 Codex 等支持 `SKILL.md` 的智能体使用。按六个阶段整理设计流程，并提供可独立运行的 Python 脚本，用来核对脚网、比较布局、复查布线与制造数据。
 
+> **当前使用环境**　Agent 框架为 **Codex**，模型为 **GPT-6.3 Astra**（`gpt-6.3-astra`）。离线 Python 脚本可独立运行，无需调用模型。
+
 [安装到 Codex](#安装到-codex) · [提示词示例](#如何调用) · [离线工具](#单独使用脚本) · [脚本索引](references/script-index.md) · [设计流程](SKILL.md) · [MIT](LICENSE)
 
 ## 先跑一次演示
