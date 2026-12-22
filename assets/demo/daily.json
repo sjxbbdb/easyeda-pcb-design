@@ -1,0 +1,37 @@
+{
+  "date": "YYYY-MM-DD",
+  "status": "learned",
+  "summary": "格式演示。用合成数据核对分流基准的负载变化，不代表任何具体器件的推荐参数。",
+  "next": "另查实际器件手册的工作电流和稳定性曲线。",
+  "links": [
+    "https://www.reddit.com/r/AskElectronics/comments/edjbuy/tl431_vs_resistors_and_use/",
+    "https://www.ti.com/lit/wp/slpy003a/slpy003a.pdf#page=3"
+  ],
+  "sources": {
+    "load-question": {
+      "kind": "forum",
+      "url": "https://www.reddit.com/r/AskElectronics/comments/edjbuy/tl431_vs_resistors_and_use/",
+      "locator": "r/AskElectronics，TL431 vs Resistors and use，关于负载与基准本身电流需求的讨论。仅作问题线索。",
+      "rights": "链接与原创归纳"
+    }
+  },
+  "cards": [
+    {
+      "id": "shunt-load-window",
+      "topic": "电源 分流基准 负载电流",
+      "stages": ["architecture", "schematic"],
+      "question": "并联负载变化时，怎样检查给分流基准留下的直流电流？",
+      "answer": "最低输入、最高基准电压、最大串联电阻和最大负载决定余量下限。用相反角点再核上限。",
+      "counterexample": "空载检查通过，接上负载后仍可能达不到最低工作电流。",
+      "limit": "只计算给定电压边界内的直流余量。启动、功耗、动态稳定性与具体型号须另核。",
+      "sources": ["load-question", "refguide"],
+      "test": "test_shunt_budget.py::test_corners"
+    }
+  ],
+  "verification": {
+    "positive": "合成输入 3.1–3.5 V，基准 2.4–2.6 V，串联电阻 490–510 Ω。空载余量为 0.980–2.245 mA，符合假设窗口 0.9–3 mA。",
+    "negative": "仅把最大并联负载调到 0.2 mA，最小可用电流降至 0.780 mA，低于 0.9 mA。",
+    "control": "空载只把上限调到 2 mA，最大可用电流超限。另用 3.3 V、2.495 V、1 kΩ 复算，仅有 0.805 mA，达不到假设的 1 mA。",
+    "counter_test": "test_shunt_budget.py::test_nominal_shortfall"
+  }
+}

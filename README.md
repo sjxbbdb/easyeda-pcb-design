@@ -4,7 +4,7 @@
 
 > **当前使用环境**　Agent 框架为 **Codex**，模型为 **GPT-6.3 Astra**（`gpt-6.3-astra`）。离线 Python 脚本可独立运行，无需调用模型。
 
-[安装到 Codex](#安装到-codex) · [提示词示例](#如何调用) · [离线工具](#单独使用脚本) · [脚本索引](references/script-index.md) · [设计流程](SKILL.md) · [MIT](LICENSE)
+[安装到 Codex](#安装到-codex) · [每日自动研习](#每日自动研习) · [提示词示例](#如何调用) · [离线工具](#单独使用脚本) · [脚本索引](references/script-index.md) · [设计流程](SKILL.md) · [MIT](LICENSE)
 
 ## 先跑一次演示
 
@@ -54,6 +54,34 @@ git clone https://github.com/sjxbbdb/easyeda-pcb-design.git "$HOME/.agents/skill
 将解压后的技能目录放进项目的 `.agents/skills/easyeda-pcb-design/`。使用 [GitHub ZIP](https://github.com/sjxbbdb/easyeda-pcb-design/archive/refs/heads/main.zip) 时去掉解压目录名中的 `-main`，检查有没有多套一层文件夹。
 
 在项目里打开 Codex，输入 `$easyeda-pcb-design` 选择技能。CLI 和 IDE 扩展也可以用 `/skills` 查看。若没有出现，检查目录与 [Codex 技能文档](https://developers.openai.com/codex/skills/)，再重新打开会话。其他智能体请按各自的技能目录约定加载，保留相对路径。
+
+## 每日自动研习
+
+首次在支持[本地定时任务的 Codex](https://developers.openai.com/codex/app/automations) 中交互使用这个技能时，智能体会先查重，再发起设置。**确认一次后，默认按你所在时区每天 09:00 运行**。如果首次调用就想开启，可以直接输入下面这句话。
+
+```text
+$easyeda-pcb-design 启用每天上午 9 点的本地硬件研习，先查有没有相同任务。
+每天搜公开经验、验证并更新我的个人知识库。不要修改实际工程或推送到 GitHub。
+```
+
+|环节|每天做什么|
+|---|---|
+|复习与选题|回看近期未解决的问题。按周轮换立项、方案、原理图、四层板布局布线、高速与射频、首板和交接。周日检查漏学日期和各阶段覆盖情况|
+|检索与核实|先搜 B 站、知乎、Reddit、YouTube 等公开分享，追到原仓库、技能文件、测试与许可，再查原厂资料|
+|验证与入库|记录正例、反例与对照。通过来源检查并实际跑通两项关联测试后，将新卡写入个人知识库。没有可靠结论时只记候选或阻塞|
+|回到设计|后续使用技能时，按阶段读取内置与个人经验。旧经验与新手册冲突时优先复核手册，可单独撤回有问题的卡片|
+
+**运行条件**　需保持电脑和桌面应用运行，允许本地任务联网、调用模型及写入 `~/.easyeda-pcb-design/`。会使用安装者的模型额度。以桌面应用中显示的任务状态、时间和运行记录为准。单独使用 Codex CLI 或 IDE 扩展时请到桌面应用设置。仅下载、运行 Python、只读审查和后台任务不会触发首次提案。没有调度工具时仍可做[单次研习](references/daily.md#每天执行)。
+
+**如何管理**　对 Codex 说“查看每日硬件研习状态”“改到每天晚上八点”“暂停每日硬件研习”“恢复每日硬件研习”或“删除每日硬件研习，保留个人知识”。拒绝、暂停或删除后不自动重建。断网恢复后可说“补学今天没完成的硬件研习”。移动或卸载技能前先停任务。自动更新限于个人知识和复盘记录，程序改动保留为候选。默认不改安装代码、不读写实际工程、不推送 GitHub。
+
+```sh
+python3 -B scripts/daily.py plan
+python3 -B scripts/daily.py next
+python3 -B scripts/study.py --personal --stage pcb --reveal
+```
+
+以上命令只读。`plan` 提供本机设置回执和调度模板，`next` 查看今天的课题与复习题。仅有回执不能证明调度成功。可查看[完整日记录样例](assets/demo/daily.json)和[每日任务执行与撤回](references/daily.md)。
 
 ## 如何调用
 
@@ -167,7 +195,7 @@ python3 -B scripts/study.py --stage pcb --topic 回流
 python3 -B scripts/study.py --stage pcb --topic 回流 --reveal
 ```
 
-先回答，再看原始依据、反例和适用限制。参见[研习流程](references/study-loop.md)和[本地跟课工具](scripts/course/README.md)。安装技能不会自动创建定时任务、抓取网站或上传设计文件。
+先回答，再看原始依据、反例和适用限制。参见[研习流程](references/study-loop.md)和[本地跟课工具](scripts/course/README.md)。每日研习的范围和启用方式见[每日自动研习](#每日自动研习)。
 
 欢迎提交可复现的问题和改进。请附工具版本、脱敏的最小样例、预期与实际结果。新增规则请标注原厂依据、适用条件和一个会误判的反例。不要提交私有工程、真实客户网表、令牌、课程原片或未经授权的资料。
 

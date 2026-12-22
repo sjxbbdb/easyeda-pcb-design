@@ -1,5 +1,7 @@
 # 从推荐帖到可复验的设计经验
 
+定时运行优先遵守[每日研习](daily.md)的写入范围。个人卡片自动积累，修改程序与发布的步骤仅适用于另行授权的维护工作。
+
 先读本轮授权范围。日常研习只在隔离目录做实验，用公开例子、合成夹具或获准的脱敏副本。设计项目按 [01 至 06 阶段](../SKILL.md)推进。课程进度、规则的证据等级和真实项目的通过状态分别维护。
 
 ## 每次怎么学
@@ -17,13 +19,13 @@
 在技能目录使用 Python 3.10 及以上。命令只读，不访问网络。
 
 ```sh
-python3 scripts/study.py --scan /path/to/public-post.txt
-python3 scripts/study.py --check
-python3 scripts/study.py --stage pcb --topic 回流
-python3 scripts/study.py --stage pcb --topic 回流 --reveal
+python3 -B scripts/study.py --personal --scan /path/to/public-post.txt
+python3 -B scripts/study.py --personal --check
+python3 -B scripts/study.py --personal --stage pcb --topic 回流
+python3 -B scripts/study.py --personal --stage pcb --topic 回流 --reveal
 ```
 
-`--scan` 从已获取的公开文字提取完整 GitHub/Gitee 地址，按站点、所有者和仓库去重，值为[本批索引](../assets/study.json)中的来源编号。空数组表示该项目尚未入本批索引，还要比对历史台账。脚本不跟短链、不猜仅有名称的仓库、不判断用户是否认可。`--check` 只核字段、固定版本格式、重复来源和本地测试名称。退出 0 有结果，1 无匹配，2 输入不合法。`--reveal` 提供证据与反例，仍要回看技术原文。
+`--scan` 从已获取的公开文字提取完整 GitHub/Gitee 地址，按站点、所有者和仓库去重，值为[内置索引](../assets/study.json)和有效个人记录中的来源编号。去掉 `--personal` 可只使用内置资料。空数组表示该项目尚未入本批索引，还要比对历史台账。脚本不跟短链、不猜仅有名称的仓库、不判断用户是否认可。`--check` 只核字段、固定版本格式、重复来源和本地测试名称。退出 0 有结果，1 无匹配，2 输入不合法。`--reveal` 提供证据与反例，仍要回看技术原文。
 
 ## 维护一个技能
 

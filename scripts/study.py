@@ -101,7 +101,9 @@ def read(path=DEFAULT):
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--bank",type=Path,default=DEFAULT)
+    source=ap.add_mutually_exclusive_group()
+    source.add_argument("--bank",type=Path,default=DEFAULT)
+    source.add_argument("--personal",action="store_true",help="Include validated local daily cards")
     modes=ap.add_mutually_exclusive_group()
     modes.add_argument("--scan",type=Path,help="extract GitHub/Gitee projects from visible public post text")
     modes.add_argument("--check",action="store_true")
@@ -110,7 +112,11 @@ def main():
     ap.add_argument("--topic",default="")
     a=ap.parse_args()
     try:
-        d=read(a.bank)
+        if a.personal:
+            from daily import personal
+            d=personal()
+        else:
+            d=read(a.bank)
         src=d["sources"]
         if a.scan:
             out=discover(a.scan.read_text(encoding="utf-8"),src)
@@ -127,7 +133,7 @@ def main():
                 out.append(item)
         print(json.dumps(out,ensure_ascii=False,indent=2))
         return 0 if out else 1
-    except (OSError,ValueError,TypeError,KeyError,AttributeError) as exc:
+    except (OSError,ValueError,TypeError,KeyError,AttributeError,IndexError,SyntaxError) as exc:
         ap.error(str(exc))
 
 

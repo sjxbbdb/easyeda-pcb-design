@@ -16,6 +16,7 @@
 |参考铜改变了什么|[回流通道](return-corridor.md) · [变化对比](../scripts/reference_change.py)|[过渡](../scripts/transition_copper.py) · [局部窗口](specialties.md#在四层实铜上复核)|
 |实铜是否与意图一致|[解析适用条件](measurement.md) · [film_check](../scripts/film_check.py)|[逐网分组](route-groups.md) · [局部连接](../scripts/land_path.py) · [变化范围](../scripts/scope_check.py)|
 |能否交裸板或交贴装|[制造验收](acceptance.md) · [丝印](../scripts/legend_check.py)|[泪滴](../scripts/teardrop_delta.py) · [钻孔](../scripts/through_drills.py) · [装配窗口](../scripts/assembly_windows.py) · [贴装资料](../scripts/mount_process.py)|
+|怎样开启、复习或撤回每日经验|[每日研习](daily.md) · [本机设置与记录](../scripts/daily.py)|[定时任务模板](../assets/daily-task.md)与 `study.py --personal`|
 |如何把失败案例变成复用经验|[首板验证](bringup.md) · [研习流程](study-loop.md)|[题库工具](../scripts/study.py) · [课程资料处理](../scripts/course/README.md)|
 
 ## 数据边界
