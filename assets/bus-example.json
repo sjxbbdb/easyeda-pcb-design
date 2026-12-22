@@ -1,0 +1,35 @@
+{
+  "pcb": "REPLACE_PCB",
+  "project": "REPLACE_PROJECT",
+  "source": "Replace with approved controller, interface and board rule",
+  "span": "U1 to U2 through R1 and R2",
+  "clock": "CLK",
+  "tolerance_mm": 1.27,
+  "via_span_mm": 1.6,
+  "lanes": {
+    "CLK": [
+      [
+        "CLK_TX",
+        "U1.1",
+        "R1.1"
+      ],
+      [
+        "CLK_RX",
+        "R1.2",
+        "U2.1"
+      ]
+    ],
+    "D0": [
+      [
+        "D0_TX",
+        "U1.2",
+        "R2.1"
+      ],
+      [
+        "D0_RX",
+        "R2.2",
+        "U2.2"
+      ]
+    ]
+  }
+}

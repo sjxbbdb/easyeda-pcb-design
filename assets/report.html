@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PCB 布局对照</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f3;color:#122e38;margin:0 auto;max-width:1150px;padding:28px 4%;font:16px/1.55 system-ui,sans-serif}
+h1{font-size:30px;margin:0}h2{overflow-wrap:anywhere;font-size:19px}section{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr))}
+article{padding:16px 22px;background:white;border-radius:12px;min-width:0}button{font:inherit;background:white;border:1px solid #357260;color:#225849;border-radius:6px;padding:6px 16px;margin-right:8px}
+button[aria-pressed="true"]{background:#225849;color:#fff}button:hover{cursor:pointer}svg{max-height:46vh;width:100%;background:#143341;border-radius:5px}
+svg rect:focus{outline:none;stroke:#fff;stroke-width:.12}p{margin:.65em 0}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+</style>
+<h1>PCB 布局对照</h1>
+<p>两面均按顶视投影显示。矩形表示焊盘外框，虚线表示指定净空。点击焊盘查看位号和网络。</p>
+<nav><button aria-pressed="true">L1 顶层</button><button aria-pressed="false">L4 底层</button></nav>
+<p id="selected" aria-live="polite">下方列出电容至目标焊盘的中心直线距离，单位 mm。</p>
+<section></section>
+<p>仅作几何筛查。查看连接、载流、参考面和装配条件时，另核当前工程与制造输出。</p>
+<details><summary>展开本次数据和未完成项</summary><pre></pre></details>
+<script type="application/json" id="data">__REVIEW_DATA__</script>
+<script>
+const data = JSON.parse(document.getElementById('data').textContent)
+const container = document.querySelector('section')
+const buttons = document.querySelectorAll('nav button')
+const tag = (node, name, value) => {
+  const el = document.createElement(name)
+  el.textContent = value
+  node.append(el)
+  return el
+}
+function draw(face) {
+  container.replaceChildren()
+  for (const r of data.reports) {
+    const panel = tag(container, 'article', '')
+    tag(panel,'h2',r.file)
+    tag(panel,'p',r.parts+' 个器件 · '+r.pads+' 个焊盘')
+    const [w,h] = r.board_mm
+    const svg = document.createElementNS('http://www.w3.org/2000/svg','svg')
+    svg.setAttribute('viewBox',[0,0,w,h].join(' '))
+    panel.append(svg)
+    const nets = new Map()
+    for (const [net,entry] of Object.entries(r.inventory)) for (const pin of entry.pins) nets.set(pin,net)
+    function rect([x,y,a,b],color) {
+      const el = document.createElementNS(svg.namespaceURI,'rect')
+      for(const [k,v] of Object.entries({x,y:h-b,width:a-x,height:b-y,fill:color})) el.setAttribute(k,v)
+      svg.append(el)
+      return el
+    }
+    if (r.antenna_mm) {
+      const zone=rect(r.antenna_mm,'none')
+      zone.setAttribute('stroke','#f78370')
+      zone.setAttribute('stroke-width','.1')
+      zone.setAttribute('stroke-dasharray','.3 .2')
+    }
+    const groups=new Map()
+    for(const [pin,side,...box] of r.shapes) {
+      if(side!==face) continue
+      const ref=pin.split('.')[0]
+      const [x,y,x1,y1]=box
+      const bounds=groups.get(ref)||[x,y,x1,y1]
+      groups.set(ref,[Math.min(x,bounds[0]),Math.min(y,bounds[1]),Math.max(x1,bounds[2]),Math.max(y1,bounds[3])])
+      const net=nets.get(pin) || '未分配'
+      const el=rect(box,net==='GND'?'#75cfbc':'#ffda96')
+      const show=()=>document.getElementById('selected').textContent=[r.file,pin,net,face].join(' · ')
+      el.onclick=show
+      el.onfocus=show
+      el.setAttribute('tabindex','0')
+      el.setAttribute('aria-label',pin+' '+net)
+    }
+    if(!groups.size){
+      tag(panel,'p','本层没有展示范围内的器件焊盘。')
+    } else if(groups.size<=8){
+      for(const [ref,[l,b,x,t]] of groups){
+        const label=document.createElementNS(svg.namespaceURI,'text')
+        const attrs={x:(l+x)/2,y:Math.max(.84,h-t-.55),fill:'#e5f1ef','text-anchor':'middle','font-size':'.7','pointer-events':'none'}
+        for(const [k,v] of Object.entries(attrs)) label.setAttribute(k,v)
+        label.textContent=ref
+        svg.append(label)
+      }
+    }
+    for(const [ref,row] of Object.entries(r.caps)){
+      tag(panel,'p',ref+' → '+row.power[0].pin+' 供电 '+row.power[0].mm+' / '+row.ground[0].pin+' 回地 '+row.ground[0].mm)
+    }
+    tag(panel,'p',r.copper.status)
+    tag(panel,'p','待复核 '+r.copper.issues.length+' 项 · 待补 '+r.copper.pending.length+' 项')
+  }
+}
+buttons.forEach((btn,i)=>btn.onclick=()=>{
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))
+  document.getElementById('selected').textContent='查看 '+btn.textContent+' 的焊盘'
+  draw(i?'L4':'L1')
+})
+document.querySelector('pre').textContent=JSON.stringify(data,null,2)
+draw('L1')
+</script>
+</html>

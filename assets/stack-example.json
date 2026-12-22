@@ -1,0 +1,29 @@
+{
+  "height_mm": 0.18,
+  "dk": 4.1,
+  "copper_mm": [
+    0.035,
+    0.04
+  ],
+  "etch_mm": 0.015,
+  "mask_dk": 3.5,
+  "mask_base_mm": 0.022,
+  "mask_trace_mm": 0.012,
+  "sections": [
+    [
+      "Pair A",
+      0.18,
+      0.48
+    ],
+    [
+      "Pair B",
+      0.24,
+      0.48
+    ],
+    [
+      "Single",
+      0.31,
+      0
+    ]
+  ]
+}

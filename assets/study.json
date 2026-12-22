@@ -1,0 +1,424 @@
+{
+  "sources": {
+    "eda": {
+      "kind": "skill",
+      "url": "https://github.com/zhoushoujianwork/easyeda-agent/blob/add9e801a3351d8d56f85c3bb6a3749bca8f22c3/.agents/skills/easyeda-agent/SKILL.md",
+      "locator": "L20–38，确认工程、串行、读回与证据",
+      "blob": "a8e6663110a5b4068927d3daf1ab0449678d0e28",
+      "rights": "MIT，独立归纳，仅引用方法。仓库 beautify 部分另有 Apache-2.0 声明",
+      "leads": [
+        {
+          "url": "https://www.bilibili.com/video/BV1uhM76sEof/",
+          "type": "index",
+          "note": "B 站公开简介含仓库地址。未核视频内容。"
+        }
+      ]
+    },
+    "review": {
+      "kind": "skill",
+      "url": "https://github.com/aklofas/kicad-happy/blob/84dd153ff6bb4f9489d8d2d1876bdc94b338bda1/skills/kicad/SKILL.md",
+      "locator": "L153–200,242，布局、电源、脚网交叉核对",
+      "blob": "919ccb34b5a2c45575a7ebf5579781c8b7d3dab0",
+      "rights": "MIT，独立归纳，仅引用方法",
+      "leads": [
+        {
+          "url": "https://www.reddit.com/r/KiCad/comments/1rotq1f/claude_code_skill_for_full_kicad_design_reviews/",
+          "type": "author",
+          "note": "作者明确链接，可核评论中不同修订版复验建议及通用符号错脚案例。"
+        },
+        {
+          "url": "https://news.ycombinator.com/item?id=50429952",
+          "type": "user",
+          "note": "评论提到先定规则，按名称对应。发帖时尚未完成组装，未验证效果。"
+        }
+      ]
+    },
+    "pins": {
+      "kind": "skill",
+      "url": "https://github.com/aklofas/kicad-happy/blob/84dd153ff6bb4f9489d8d2d1876bdc94b338bda1/skills/kicad/references/pcb-layout-analysis.md",
+      "locator": "Return Path Analysis，L199–230、393，去耦参照引脚",
+      "blob": "d555489ff5e1251ab6842da8239d097fd8261e18",
+      "rights": "MIT，独立归纳，仅引用方法",
+      "leads": []
+    },
+    "brief": {
+      "kind": "skill",
+      "url": "https://github.com/Thap678/ai-pcb-workflow-easyeda/blob/33236fff4dd1e94f6fba99eb904ab47fa0c59d70/skills/pcb-requirements/SKILL.md",
+      "locator": "L16–26,48，需求与电流预算。排除固定每孔载流与无条件加件",
+      "blob": "83ac7f590a14e1534c9f8e22c5a10145a9afaaa7",
+      "rights": "MIT，独立归纳，仅引用方法",
+      "leads": []
+    },
+    "ground": {
+      "kind": "skill",
+      "url": "https://github.com/LJ951/jlc-easyeda-pcb-routing/blob/7ba193bd087f1a789f3f6aa1623b98387c4f3fb5/SKILL.md",
+      "locator": "L12–17,26–30，先改善摆位，区分计算与默认参数",
+      "blob": "a787c6cfd35e79e23b9b6ad437b78c5ec78bbcb0",
+      "rights": "MIT，独立归纳，仅引用方法",
+      "leads": []
+    },
+    "places": {
+      "kind": "skill",
+      "url": "https://github.com/LJ951/jlc-easyeda-pcb-routing/blob/7ba193bd087f1a789f3f6aa1623b98387c4f3fb5/references/layout-ground-pour-rules.md",
+      "locator": "L15,41–42,51–60，去耦和回流",
+      "blob": "1f6e2032d17e45a02f4ed93867f3de4d2170b74e",
+      "rights": "MIT，独立归纳，仅引用方法",
+      "leads": []
+    },
+    "signals": {
+      "kind": "skill",
+      "url": "https://github.com/LJ951/jlc-easyeda-pcb-routing/blob/7ba193bd087f1a789f3f6aa1623b98387c4f3fb5/references/broad-routing-enhancements.md",
+      "locator": "L35–40,67，连续参考与换层",
+      "blob": "30e9080e1245c9620c1d817fe33400569dfd5528",
+      "rights": "MIT，独立归纳，仅引用方法",
+      "leads": []
+    },
+    "change": {
+      "kind": "skill",
+      "url": "https://github.com/studio-edul/pcb-layout-skill/blob/62921624db3dffdb0afa097f6b270f68acde3c4d/skills/pcb-layout-design/SKILL.md",
+      "locator": "L30–39,57–58，改版核对已锁定器件",
+      "blob": "4019ec863cc59cdda837a086c3a086fcd8506735",
+      "rights": "MIT，独立归纳，仅引用方法",
+      "leads": []
+    },
+    "rotation": {
+      "kind": "skill",
+      "url": "https://github.com/studio-edul/pcb-layout-skill/blob/62921624db3dffdb0afa097f6b270f68acde3c4d/skills/pcb-layout-design/scripts/baseline_diff.py",
+      "locator": "L96–130，观察清单与角度周期",
+      "blob": "3611b41f3db23af9e28efde7bf4a3a5507d61004",
+      "rights": "MIT，独立归纳，仅引用方法",
+      "leads": []
+    },
+    "output": {
+      "kind": "skill",
+      "url": "https://github.com/studio-edul/pcb-layout-skill/blob/62921624db3dffdb0afa097f6b270f68acde3c4d/skills/pcb-layout-design/scripts/gerber_check.py",
+      "locator": "L6–22,69–76，孔类型与支持范围",
+      "blob": "9a80a2a25e37abf023b38893a24767e4ffd94640",
+      "rights": "MIT，独立归纳，仅引用方法",
+      "leads": []
+    },
+    "mipi": {
+      "kind": "forum",
+      "url": "https://electronics.stackexchange.com/questions/610671/mipi-dsi-differential-pair-layout-guidance",
+      "locator": "Wesley Lee 关于双地平面换层的评论。仅作待验证案例",
+      "rights": "仅保留链接和自身归纳"
+    },
+    "pcb": {
+      "kind": "guide",
+      "url": "https://docs.kicad.org/9.0/en/getting_started_in_kicad/getting_started_in_kicad.html#placing_footprints",
+      "locator": "KiCad 9.0，从立项示例到区域重填、DRC、Gerber 和钻孔输出",
+      "rights": "仅保留链接和自身归纳"
+    },
+    "eda-flow": {
+      "kind": "guide",
+      "url": "https://prodocs.lceda.cn/cn/introduction/design-flow/index.html",
+      "locator": "嘉立创 EDA 专业版，设计流程",
+      "rights": "仅保留链接和自身归纳"
+    },
+    "p4": {
+      "kind": "vendor",
+      "url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32p4/pcb-layout-design-esp32p4.html",
+      "locator": "ESP32-P4，叠层、MIPI、供电布局。实施前重查版本",
+      "rights": "仅保留链接和自身归纳"
+    },
+    "gnss": {
+      "kind": "vendor",
+      "url": "https://content.u-blox.com/sites/default/files/MAX-M10S_IntegrationManual_UBX-20053088.pdf#page=81",
+      "locator": "MAX-M10S R05 §4.4 pp.80–81，RF_IN 馈线、参考地与隔离",
+      "rights": "仅保留链接和自身归纳"
+    },
+    "buck": {
+      "kind": "vendor",
+      "url": "https://www.ti.com/lit/ds/symlink/tps63802.pdf#page=28",
+      "locator": "TPS63802 Rev.D 表 7-1 与图 12-1",
+      "rights": "仅保留链接和自身归纳"
+    },
+    "usb": {
+      "kind": "vendor",
+      "url": "https://www.ti.com/lit/an/slla414a/slla414a.pdf#page=10",
+      "locator": "SLLA414A 高速差分参考面与布线",
+      "rights": "仅保留链接和自身归纳"
+    },
+    "shunt": {
+      "kind": "vendor",
+      "url": "https://atta.szlcsc.com/upload/public/pdf/source/20211230/94EA76606731071F336A0C78CD912A4F.pdf",
+      "locator": "YFSEMI C2887585 p.1，25 °C，VKA=VREF，最小调节电流",
+      "rights": "仅保留链接和自身归纳"
+    },
+    "return": {
+      "kind": "course",
+      "url": "https://www.ti.com/video/6307562268112",
+      "locator": "讲义 pp.9–18，参考面转换",
+      "rights": "仅保留链接和自身归纳"
+    },
+    "stack": {
+      "kind": "course",
+      "url": "https://www.ti.com/video/6307565241112",
+      "locator": "讲义 pp.4–8，四层方案的信号条件",
+      "rights": "仅保留链接和自身归纳"
+    },
+    "edge": {
+      "kind": "course",
+      "url": "https://www.ti.com/video/6307564100112",
+      "locator": "讲义 p.12，源端匹配适用条件",
+      "rights": "仅保留链接和自身归纳"
+    },
+    "eye": {
+      "kind": "course",
+      "url": "https://www.ti.com/video/6087491555001",
+      "locator": "讲义 pp.5–10，USB 与眼图",
+      "rights": "仅保留链接和自身归纳"
+    },
+    "loop": {
+      "kind": "course",
+      "url": "https://www.ti.com/video/4810557378001",
+      "locator": "公开文字，降压功率级变化回路",
+      "rights": "仅保留链接和自身归纳"
+    },
+    "rf": {
+      "kind": "course",
+      "url": "https://www.ti.com/video/4358445682001",
+      "locator": "21:59–26:55 选段，RF 布局",
+      "rights": "仅保留链接和自身归纳"
+    },
+    "switch": {
+      "kind": "course",
+      "url": "https://www.ti.com/video/6346735553112",
+      "locator": "04:11 附近，反向电流",
+      "rights": "仅保留链接和自身归纳"
+    },
+    "tl": {
+      "kind": "course",
+      "url": "https://www.ti.com/video/5784629312001",
+      "locator": "分流基准器件原理，具体数值按同型号手册",
+      "rights": "仅保留链接和自身归纳"
+    },
+    "refguide": {
+      "kind": "vendor",
+      "url": "https://www.ti.com/lit/wp/slpy003a/slpy003a.pdf#page=3",
+      "locator": "SLPY003A pp.2–3，串联与分流基准的差异",
+      "rights": "仅保留链接和自身归纳"
+    },
+    "board": {
+      "kind": "example",
+      "url": "https://github.com/physicsexpert/Master-chapter-EasyEDA-Professional-Edition-course-open-source-materials/tree/main/%E5%98%89%E7%AB%8B%E5%88%9B%E5%B7%A5%E7%A8%8B",
+      "locator": "2025-02-17 epro，Git blob 851fb6ab551aa245d9661cf26ffe3728d6c8c08d，U8 与 USB+5V",
+      "rights": "仅核电路与位号，未分发工程"
+    },
+    "mux": {
+      "kind": "vendor",
+      "url": "https://www.ti.com/lit/ds/symlink/tps2121.pdf#page=15",
+      "locator": "TPS212x Rev.F §9.3.6，反向电流阻断。只作功能例证",
+      "rights": "仅引用原厂链接和归纳"
+    }
+  },
+  "cards": [
+    {
+      "id": "start",
+      "stages": [
+        "brief",
+        "architecture",
+        "prototype"
+      ],
+      "topic": "立项 供电 验收",
+      "question": "普通电脑 USB、无电池下载和全功能工作能否共用一个“能上电”验收项？",
+      "answer": "分别定义端口能力、初始电池状态、复位时负载、下载路径、通过条件和测试方法。把测试编号关联到电源树与首板记录。",
+      "counterexample": "外部电源已开机后能下载，不能证明冷启动。",
+      "limit": "用例只核对计划和实测证据所处阶段，端口能力和浪涌仍需核规范与实物。",
+      "sources": [
+        "brief",
+        "mux",
+        "switch"
+      ],
+      "test": "test_hardware_flow.py::test_hardware_init_and_stage_boundaries"
+    },
+    {
+      "id": "sources",
+      "stages": [
+        "architecture",
+        "schematic"
+      ],
+      "topic": "电源 拓扑 反灌",
+      "question": "两路 VBUS 和一路降压输出相连，负载前的电源选择器能否解决反灌？",
+      "answer": "逐路沿输入追到第一个汇合点，列断电、单源、多源、切换与掉电场景，在汇合前核实反向阻断路径及状态。",
+      "counterexample": "汇流点后才切换的器件无法隔开上游两个已相连的口。",
+      "limit": "测试只证明能识别不应相连的端点，不能推出关断电流。TPS212x 为功能例子，未指定用料。",
+      "sources": [
+        "board",
+        "mux",
+        "switch",
+        "brief"
+      ],
+      "test": "test_pin_relations.py::test_collapsed"
+    },
+    {
+      "id": "bias",
+      "stages": [
+        "schematic"
+      ],
+      "topic": "电源 分流基准 电阻",
+      "question": "固定分流基准从 3.3 V 经 1 kΩ 取电，目标 2.495 V，空载可保证调节吗？",
+      "answer": "可用电流约 0.805 mA。YFSEMI 课堂料在指定条件要求按最高 1 mA 的最小调节电流设计，已有缺口。低压高阻重载查下界，高压低阻轻载查上界。",
+      "counterexample": "只看典型值或用其他厂商同名器件的下限，会改变结论。",
+      "limit": "测试按给定工作点筛查。含偏置与分压支路的负载需另计，稳定性、容差、温升和动态另验。",
+      "sources": [
+        "board",
+        "shunt",
+        "refguide",
+        "tl"
+      ],
+      "test": "test_shunt_budget.py::test_nominal_shortfall"
+    },
+    {
+      "id": "swap",
+      "stages": [
+        "architecture",
+        "schematic",
+        "pcb"
+      ],
+      "topic": "器件 引脚 封装",
+      "question": "改用同封装的通用符号，脚数不变，怎样识别错脚？",
+      "answer": "从确切订货号核顶部与底视图、脚号和裸露焊盘，列独立预期脚网，逐脚对照符号、封装、PCB。",
+      "counterexample": "调换等大网络后焊盘和网数仍相同，ERC 也可能无异常。",
+      "limit": "用例能发现已有可信预期表下的换网。预期表从错误符号反向生成会漏报。",
+      "sources": [
+        "review",
+        "buck",
+        "pcb"
+      ],
+      "test": "test_hardware_flow.py::test_swapped_equal_size_nets"
+    },
+    {
+      "id": "decouple",
+      "stages": [
+        "pcb"
+      ],
+      "topic": "电源 布局 去耦 回流",
+      "question": "同一个输入网有两颗电容，怎样决定谁守住芯片的高频回路？",
+      "answer": "从芯片实际供电脚、对应地脚出发，核两端距离、同面铜岛、接地孔和参考层。再按开关状态比较实际闭环，给反馈取样保留安静路径。",
+      "counterexample": "电源端距离很短，地端经远处过孔绕回。把并联电容说成串联滤波也会导致误判。",
+      "limit": "几何候选无法证明阻抗或电流比例。功率地、控制地按具体芯片手册汇合。",
+      "sources": [
+        "pins",
+        "places",
+        "loop",
+        "buck"
+      ],
+      "test": "test_layout_windows.py::test_separate_measurements_for_two_ends"
+    },
+    {
+      "id": "return",
+      "stages": [
+        "pcb"
+      ],
+      "topic": "四层板 高速信号 布线 USB MIPI 回流",
+      "question": "两根走线下方都见到铜，能否排除差分对的参考面被切开？",
+      "answer": "按真实层序与网络看整对投影、线间和侧边。换层时记录两侧参考身份、边缘过渡和就近回流。",
+      "counterexample": "线间开槽或参考区换成另一个网，两根中心线检查都可通过。",
+      "limit": "缺口触发复核。不同参考网须查交流通路，边缘余量、阻抗、时延按实际叠层与接口确定。",
+      "sources": [
+        "signals",
+        "pins",
+        "mipi",
+        "usb",
+        "p4",
+        "return",
+        "stack",
+        "edge"
+      ],
+      "test": "test_layout_windows.py::test_bottom_must_use_adjacent_plane"
+    },
+    {
+      "id": "via",
+      "stages": [
+        "pcb",
+        "prototype"
+      ],
+      "topic": "高速信号 USB 过孔 眼图",
+      "question": "过孔附近的参考面避空应统一扣掉吗？",
+      "answer": "同时报告原始开口、落在信号孔邻域内外的面积，定位地孔并检查连接。需要验证时制定过渡仿真和测量方案。",
+      "counterexample": "扩大屏蔽半径可把真实缺口全部隐藏。",
+      "limit": "可见开口并不单独证明眼图失败，孔附近留空通常有工艺原因。",
+      "sources": [
+        "signals",
+        "usb",
+        "eye"
+      ],
+      "test": "test_layout_windows.py::test_ignore_nothing_in_via_mask"
+    },
+    {
+      "id": "rf",
+      "stages": [
+        "pcb"
+      ],
+      "topic": "射频 GNSS 布局 天线 布线",
+      "question": "天线净空规则能否直接套到模组至天线座的馈线下？",
+      "answer": "分开发射或接收辐射区、馈线、模组本体，按各自手册处理。查参考面、共面地、隔离孔、连接器过渡、开关铜与数字线投影。",
+      "counterexample": "天线要求去铜，整段馈线也挖空会破坏原设计参考。",
+      "limit": "用例仅检查投影，MAX-M10S 的推荐不能移植成所有天线的净空数值。",
+      "sources": [
+        "ground",
+        "rf",
+        "gnss"
+      ],
+      "test": "test_layout_windows.py::test_near_or_opposite"
+    },
+    {
+      "id": "change",
+      "stages": [
+        "pcb",
+        "release"
+      ],
+      "topic": "改版 布局 锁定 交接",
+      "question": "换料、重铺后铜面积一致，如何确认用户固定的布局未被带动？",
+      "answer": "对照锁定对象、基准坐标、角度取模、面别、板框和禁区，另比有网络身份的铜及孔位差集。",
+      "counterexample": "等面积开口平移后可能已压到高速线。",
+      "limit": "测试只覆盖等面积缺口平移。镜像、焊盘基准与外形须另核。",
+      "sources": [
+        "change",
+        "rotation",
+        "eda",
+        "pcb"
+      ],
+      "test": "test_reference_change.py::test_equal_void_area_different_location"
+    },
+    {
+      "id": "fab",
+      "stages": [
+        "pcb",
+        "release"
+      ],
+      "topic": "制造 CAM 钻孔 布线",
+      "question": "导出文件校验和变化，是否一定要重布？",
+      "answer": "先核工程身份和层映射，分开比较实际铜、钻孔、阻焊、钢网与丝印。同版检查原生工程与制造输出。",
+      "counterexample": "未使用的光圈变化不改变实际曝光。盲埋孔按贯通孔处理会造成假连通。",
+      "limit": "测试只覆盖未使用光圈。导出格式、钻孔语义、层数超出解析范围时换能验证的工具。",
+      "sources": [
+        "output",
+        "eda",
+        "pcb",
+        "eda-flow"
+      ],
+      "test": "test_film_delta.py::test_unused_aperture"
+    },
+    {
+      "id": "bench",
+      "stages": [
+        "prototype",
+        "release"
+      ],
+      "topic": "首板 实测 交接",
+      "question": "A 版通过的波形能否直接关闭 B 版问题？",
+      "answer": "核实版本、位置、负载、探头与带宽，复测受影响场景，绑定原始文件与摘要。",
+      "counterexample": "连线名称没变，参考路径或器件版本已经变了。",
+      "limit": "测试只识别旧版、证据丢失或篡改。实测正确性需由工程人员复核。",
+      "sources": [
+        "change",
+        "review",
+        "usb",
+        "eye"
+      ],
+      "test": "test_hardware_flow.py::test_stale_and_tampered_evidence"
+    }
+  ]
+}

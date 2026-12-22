@@ -1,0 +1,5 @@
+ref	pin	state	net	source
+U1	1	net	INPUT	synthetic fixture
+R1	1	net	INPUT	synthetic fixture
+R1	2	net	OUTPUT	synthetic fixture
+U2	1	net	OUTPUT	synthetic fixture

@@ -1,0 +1,11 @@
+ref	pin	state	net	source
+U1	1	net	GND	easyeda-agent AMS1117-3.3 sample GND
+U1	2	net	+3V3	easyeda-agent AMS1117-3.3 sample VOUT
+U1	3	net	+5V	easyeda-agent AMS1117-3.3 sample VIN
+U1	4	net	+3V3	easyeda-agent AMS1117-3.3 sample VOUT tab
+C1	1	net	+3V3	easyeda-agent sample output 100n
+C1	2	net	GND	easyeda-agent sample return
+C2	1	net	+5V	easyeda-agent sample input
+C2	2	net	GND	easyeda-agent sample return
+C3	1	net	+3V3	easyeda-agent sample output 22u
+C3	2	net	GND	easyeda-agent sample return

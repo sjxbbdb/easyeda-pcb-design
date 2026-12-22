@@ -1,0 +1,17 @@
+{
+  "ref": "M1",
+  "device": "DemoRadio",
+  "width": 72,
+  "height": 42,
+  "cx": 36,
+  "corner": 2,
+  "opening": 18,
+  "depth": 6,
+  "lip": 2,
+  "root": 1,
+  "body_width": 12,
+  "antenna_depth": 6,
+  "min_copper": 0.3,
+  "centre_dx": 0,
+  "top_dy": 12
+}

@@ -1,0 +1,10 @@
+# Local lesson tools only. Standard-library lesson_cues.py needs none of these.
+av==19.1.0
+numpy==2.5.5
+faster-whisper==1.2.1
+ctranslate2==4.9.4
+Pillow==13.0.0
+# Optional OCR
+rapidocr-onnxruntime==1.4.4
+opencv-python==5.1.0.95
+onnxruntime==1.32.0

@@ -1,0 +1,43 @@
+{
+  "revision": "demo",
+  "board_mm": [
+    25.4,
+    15.24
+  ],
+  "anchors": [
+    "C1",
+    "J1",
+    "U1"
+  ],
+  "models": {
+    "U1": "DEMO-IC"
+  },
+  "rails": [
+    "VCC"
+  ],
+  "local": [],
+  "fast": [
+    "SIG"
+  ],
+  "bypass": {
+    "C1": [
+      "U1.1",
+      "U1.2"
+    ]
+  },
+  "groups": {
+    "Signal": [
+      [
+        "SIG",
+        "U1.3 J1.1"
+      ]
+    ]
+  },
+  "pin_sha256": "85ca2244d14444b65f2f07e4b2a3961f80268e2cc70ce069d9cd972b1d5c4657",
+  "device_hash": {
+    "json": "15aa563d9f18c673cc19b4c9d73b5080bea92f5101b915b5bee21f3f595ff439"
+  },
+  "outline_hash": {
+    "json": "f23ce71f67f777f4cc17f64b3d91c0b5eda43fbb228d195a48e07ebe57452ab3"
+  }
+}

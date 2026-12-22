@@ -1,0 +1,35 @@
+# Python and local development
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+.pytest_cache/
+.coverage
+.DS_Store
+.vscode/
+.idea/
+.env
+.env.*
+*.pem
+*.key
+# User workspaces, exports and demo output
+/placement.html
+/design-notes/
+/out/
+/work/
+/reports/
+/private/
+*.epro
+*.epro2
+*.epru
+*.eprj
+*.eprj3
+*.enet
+*.zip
+*.gbr
+*.drl
+*.capture.json
+*.log
+*.mp4
+*.wav
+*.f32

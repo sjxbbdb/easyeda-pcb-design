@@ -1,0 +1,8 @@
+ref	pin	state	net	source
+U1	1	net	VCC	演示脚网表
+U1	2	net	GND	演示脚网表
+U1	3	net	SIG	演示脚网表
+C1	1	net	VCC	演示脚网表
+C1	2	net	GND	演示脚网表
+J1	1	net	SIG	演示脚网表
+J1	2	net	GND	演示脚网表

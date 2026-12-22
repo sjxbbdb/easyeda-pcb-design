@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "dumpSha256": "e2a68f064d443147a0662028a31b30d2a16cc5df492f1dc6cd79dd2591b552f5",
+  "units": "mm",
+  "coordinateSystem": "lower-left-y-up",
+  "originMil": [100, 200],
+  "net": "DEMO_SIG",
+  "widthMm": 0.1524,
+  "minWidthMm": 0.127,
+  "from": {"pad": "J1.1"},
+  "to": {"viaId": "demo-hole-end"},
+  "legs": [
+    {"layer": 1, "pointsMm": [[2.54, 2.54], [5.08, 2.54], [7.62, 5.08]]},
+    {"layer": 2, "pointsMm": [[7.62, 5.08], [10.16, 5.08]]}
+  ],
+  "vias": [
+    {"atMm": [7.62, 5.08], "diameterMm": 0.6096, "drillMm": 0.3048}
+  ]
+}

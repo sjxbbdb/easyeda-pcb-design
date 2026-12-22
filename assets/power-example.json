@@ -1,0 +1,21 @@
+{
+  "scenario":"教学算例。尺寸、电流、等效回流和预算均是假设，不代表实板。",
+  "rho_ohm_mm2_per_m":0.0172,
+  "segments":[
+    {"id":"主干","kind":"strip","mm":30,"width_mm":1,"copper_um":18},
+    {"id":"窄颈","kind":"strip","mm":5,"width_mm":0.2,"copper_um":18},
+    {"id":"支路一过孔","kind":"via","mm":1.2,"finished_id_mm":0.25,"wall_um":20,"count":2},
+    {"id":"支路二","kind":"strip","mm":5,"width_mm":0.6,"copper_um":18},
+    {"id":"共用回流","kind":"extra","mohm":5}
+  ],
+  "cases":[
+    {"id":"同一电压域两负载同时工作","loads":[
+      {"id":"负载一","amps":0.8,"out":["主干","窄颈","支路一过孔"],"return":["共用回流"],"budget_mv":50},
+      {"id":"负载二","amps":0.4,"out":["主干","窄颈","支路二"],"return":["共用回流"],"budget_mv":50}
+    ]},
+    {"id":"取消窄颈后复算","loads":[
+      {"id":"负载一","amps":0.8,"out":["主干","支路一过孔"],"return":["共用回流"],"budget_mv":50},
+      {"id":"负载二","amps":0.4,"out":["主干","支路二"],"return":["共用回流"],"budget_mv":50}
+    ]}
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "电子硬件全流程设计与嘉立创 EDA"
+  short_description: "从立项选型、原理图和 PCB 设计到打样、首板验证与试产交接"
+  default_prompt: "用 $easyeda-pcb-design 根据当前需求和工程定位设计阶段，核实参考电路和验收条件，按本轮授权范围交付设计结果、验证证据和未决项。"

@@ -1,0 +1,9 @@
+{
+ "copper_gap":0.155, "drill_gap":0.30, "track_gap":0.105, "cross_gap":0.155,
+ "vias":[
+   {"id":"A","min":0,"max":0.02,"outer":0.508,"hole":0.3048},
+   {"id":"B","min":0.65,"max":0.71,"outer":0.508,"hole":0.3048},
+   {"id":"C","min":1.6,"max":1.64,"outer":0.508,"hole":0.3048}
+ ],
+ "crossings":[[],[0.13]]
+}

@@ -1,0 +1,38 @@
+{
+  "pcb": "REPLACE_DOCUMENT_UUID",
+  "project": "REPLACE_PROJECT_UUID",
+  "span": "仅示例，两排触点至串阻的接口段",
+  "source": "示例值，必须替换为项目手册章节、叠层和本版设计值的来源",
+  "width_mm": 0.15,
+  "pitch_mm": 0.42,
+  "pitch_tolerance_mm": 0.02,
+  "skew_mm": 0.3,
+  "spread_mm": 0.75,
+  "interpair_gap_mm": 0.36,
+  "pairs": [
+    {
+      "LINK0_P": [
+        "J1.1",
+        "J1.1",
+        "R1.1"
+      ],
+      "LINK0_N": [
+        "J1.2",
+        "J1.2",
+        "R2.1"
+      ]
+    },
+    {
+      "LINK1_P": [
+        "J1.5",
+        "J1.5",
+        "R3.1"
+      ],
+      "LINK1_N": [
+        "J1.6",
+        "J1.6",
+        "R4.1"
+      ]
+    }
+  ]
+}

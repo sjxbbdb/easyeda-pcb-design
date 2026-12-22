@@ -1,0 +1,130 @@
+{
+  "unit": "mil",
+  "copperLayers": 4,
+  "outline": {
+    "points": [
+      [
+        0,
+        0
+      ],
+      [
+        1000,
+        0
+      ],
+      [
+        1000,
+        600
+      ],
+      [
+        0,
+        600
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "components": [
+    {
+      "designator": "U1",
+      "device": "DEMO-IC",
+      "layer": 1,
+      "rotation": 0,
+      "x": 300,
+      "y": 300,
+      "pads": [
+        {
+          "padNumber": "1",
+          "primitiveId": "U1-p1",
+          "layer": 1,
+          "net": "VCC",
+          "x": 300,
+          "y": 350,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "padNumber": "2",
+          "primitiveId": "U1-p2",
+          "layer": 1,
+          "net": "GND",
+          "x": 300,
+          "y": 250,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "padNumber": "3",
+          "primitiveId": "U1-p3",
+          "layer": 1,
+          "net": "SIG",
+          "x": 350,
+          "y": 300,
+          "width": 24,
+          "height": 24
+        }
+      ]
+    },
+    {
+      "designator": "C1",
+      "device": "DEMO-CAP",
+      "layer": 1,
+      "rotation": 0,
+      "x": 580,
+      "y": 300,
+      "pads": [
+        {
+          "padNumber": "1",
+          "primitiveId": "C1-p1",
+          "layer": 1,
+          "net": "VCC",
+          "x": 580,
+          "y": 350,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "padNumber": "2",
+          "primitiveId": "C1-p2",
+          "layer": 1,
+          "net": "GND",
+          "x": 580,
+          "y": 250,
+          "width": 24,
+          "height": 24
+        }
+      ]
+    },
+    {
+      "designator": "J1",
+      "device": "DEMO-PORT",
+      "layer": 1,
+      "rotation": 0,
+      "x": 800,
+      "y": 300,
+      "pads": [
+        {
+          "padNumber": "1",
+          "primitiveId": "J1-p1",
+          "layer": 1,
+          "net": "SIG",
+          "x": 800,
+          "y": 300,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "padNumber": "2",
+          "primitiveId": "J1-p2",
+          "layer": 1,
+          "net": "GND",
+          "x": 800,
+          "y": 250,
+          "width": 24,
+          "height": 24
+        }
+      ]
+    }
+  ]
+}

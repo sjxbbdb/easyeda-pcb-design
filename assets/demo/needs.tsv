@@ -1,0 +1,2 @@
+id	priority	status	origin	scenario	requirement	criterion
+R1	must	confirmed	演示需求	实验电源上电	能够输出测试脉冲	上电后 2 秒内在 J1.1 观测到 1 kHz ± 1% 方波

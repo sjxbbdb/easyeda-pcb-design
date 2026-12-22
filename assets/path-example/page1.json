@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "componentType": "part",
+      "designator": "U1",
+      "pinsAvailable": true,
+      "pins": [
+        {
+          "pinNumber": "1",
+          "net": "INPUT",
+          "noConnected": false
+        }
+      ],
+      "supplierId": "demo-U1"
+    },
+    {
+      "componentType": "part",
+      "designator": "R1",
+      "pinsAvailable": true,
+      "pins": [
+        {
+          "pinNumber": "1",
+          "net": "INPUT",
+          "noConnected": false
+        },
+        {
+          "pinNumber": "2",
+          "net": "OUTPUT",
+          "noConnected": false
+        }
+      ],
+      "supplierId": "demo-R1"
+    }
+  ],
+  "pinNetsAvailable": true
+}

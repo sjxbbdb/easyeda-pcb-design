@@ -1,0 +1,5 @@
+# Optional for film_check.py and footprint_cam.py
+shapely>=2.0,<3
+# Optional for impedance.py
+numpy>=1.24,<3
+scipy>=1.10,<2
