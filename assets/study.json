@@ -210,6 +210,127 @@
       "url": "https://www.ti.com/lit/ds/symlink/tps2121.pdf#page=15",
       "locator": "TPS212x Rev.F §9.3.6，反向电流阻断。只作功能例证",
       "rights": "仅引用原厂链接和归纳"
+    },
+    "kb-compare": {
+      "url": "https://github.com/xiaotian-R/kb84-ai-eda/blob/2d35f4830bfb0e014e4e06284a4b9f8dc55b7d7b/reproduce/03_%E5%B7%A5%E5%85%B7%E4%B8%8E%E6%8E%A5%E5%8F%A3/compare_nets.py#L41-L67",
+      "kind": "example",
+      "locator": "L41–67，按共同物理端点在两个方向检查分网和合网",
+      "blob": "7ac92a405ec08a6583b93b1b4d1b2662ed995430",
+      "rights": "KB84 contributors，硬件 CERN-OHL-P-2.0，验证记录 CC BY 4.0，脚本 MIT，独立统计与归纳"
+    },
+    "kb-net": {
+      "url": "https://github.com/xiaotian-R/kb84-ai-eda/blob/2d35f4830bfb0e014e4e06284a4b9f8dc55b7d7b/hardware/N32H473_KB84_PCB_V1_5/netlist.json",
+      "kind": "example",
+      "locator": "components 内按 ref 和 pins 分组，L6–25 为 J1",
+      "blob": "514f5952578233ae47d87fd9e986d3c35de79952",
+      "rights": "KB84 contributors，硬件 CERN-OHL-P-2.0，验证记录 CC BY 4.0，脚本 MIT，独立统计与归纳"
+    },
+    "kb-evidence": {
+      "url": "https://github.com/xiaotian-R/kb84-ai-eda/blob/2d35f4830bfb0e014e4e06284a4b9f8dc55b7d7b/verification/evidence/copper.json",
+      "kind": "example",
+      "locator": "核对 sourceSha256、allNamedNetworks.rows，L3963 起有 USB 端点",
+      "blob": "a31c0b1d3a70a11695776dfedca794b813cbe5dc",
+      "rights": "KB84 contributors，硬件 CERN-OHL-P-2.0，验证记录 CC BY 4.0，脚本 MIT，独立统计与归纳"
+    },
+    "lc-compare": {
+      "url": "https://prodocs.lceda.cn/cn/schematic/netlist-comparison/",
+      "kind": "guide",
+      "locator": "嘉立创专业版网表对比和 CSV 引脚差异导出",
+      "rights": "原厂公开资料，仅引用并独立归纳"
+    },
+    "le-pins": {
+      "url": "https://github.com/Litz-Sim/litz-easyeda/blob/de9cb2c39701df2f29a41b5769f43e5dade00bbd/src/schematic.ts#L186-L221",
+      "kind": "example",
+      "locator": "L186–221，脚网查询表与引脚属性的取值优先级",
+      "blob": "e0c9e2b1ac195bda085f63c76e06de0a98386af9",
+      "rights": "Apache-2.0，仅归纳"
+    },
+    "le-r": {
+      "url": "https://github.com/Litz-Sim/litz-easyeda/blob/de9cb2c39701df2f29a41b5769f43e5dade00bbd/src/health.ts#L208-L248",
+      "kind": "example",
+      "locator": "L208–248，I²C 电阻筛选及推荐值，未验证另一端",
+      "blob": "3fde74f64d148f5a5580443e4d7caa72a01da506",
+      "rights": "Apache-2.0，仅归纳"
+    },
+    "le-test": {
+      "url": "https://github.com/Litz-Sim/litz-easyeda/blob/de9cb2c39701df2f29a41b5769f43e5dade00bbd/tests/advanced.test.ts#L184-L239",
+      "kind": "example",
+      "locator": "L184–239，100 kΩ 的测试输入及写回建议断言",
+      "blob": "994f4c4b6454c9ba93a611c34774a2e115ad20ff",
+      "rights": "Apache-2.0，仅归纳"
+    },
+    "i2c-ti": {
+      "url": "https://www.ti.com/lit/an/slva689/slva689.pdf#page=5",
+      "kind": "vendor",
+      "locator": "TI SLVA689A 第 2、4 节，普通电阻上拉及 Fast-mode 200 pF 算例",
+      "rights": "原厂公开资料，仅引用并独立归纳"
+    },
+    "m-return": {
+      "url": "https://github.com/staystrongluo-eng/lceda-layout-skill/blob/8ae211422cc296a98d94315be5f0fe1424819390/tools/route_score.py#L258-L276",
+      "kind": "skill",
+      "locator": "L258–276，距离筛查混合地网，检查分母与候选集",
+      "blob": "642897059124e6cc92808dc1f8aa9a1513532b3d",
+      "rights": "未查到明确许可，仅引用位置和独立分析"
+    },
+    "m-audit": {
+      "url": "https://github.com/staystrongluo-eng/lceda-layout-skill/blob/8ae211422cc296a98d94315be5f0fe1424819390/cases/case4_foc_board2/expected/audit.json",
+      "kind": "example",
+      "locator": "新板历史报告七项，摘要只给部分孔",
+      "blob": "3c6365ec70ca0ec0f15998d1e6f9343e0351bc46",
+      "rights": "未查到明确许可，仅引用位置和独立分析"
+    },
+    "m-via": {
+      "url": "https://github.com/staystrongluo-eng/lceda-layout-skill/blob/8ae211422cc296a98d94315be5f0fe1424819390/cases/case4_foc_board2/expected/return-via-review.csv",
+      "kind": "example",
+      "locator": "93 条过孔记录，复算孔号和距离",
+      "blob": "89e87d4c13d81a0918db5c50e3784fdf7322cab6",
+      "rights": "未查到明确许可，仅引用位置和独立分析"
+    },
+    "l-backfeed": {
+      "url": "https://github.com/Litz-Sim/litz/blob/74233fed370dda0adfbe9c6047aaedb00f285901/crates/litz-board/tests/multi_board.rs#L330-L358",
+      "kind": "example",
+      "locator": "L330–358，一板为另一块关闭开关的板供电，断开供电后状态变化",
+      "blob": "9012fbabfc937da0af4a421d96c7149237cc1724",
+      "rights": "Apache-2.0，仅归纳"
+    },
+    "l-switch": {
+      "url": "https://github.com/Litz-Sim/litz/blob/74233fed370dda0adfbe9c6047aaedb00f285901/crates/litz-board/src/runtime.rs#L3734-L3753",
+      "kind": "example",
+      "locator": "L3734–3753，本地开关与外接供电分开建模",
+      "blob": "faa9ae98ead3af915b19d97ac8227bf94914b800",
+      "rights": "Apache-2.0，仅归纳"
+    },
+    "p4-reset": {
+      "url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32p4/schematic-checklist-esp32p4.html",
+      "kind": "vendor",
+      "locator": "ESP32-P4 硬件指南，供电稳定与 CHIP_PU 的时序",
+      "rights": "原厂公开资料，仅引用并独立归纳"
+    },
+    "p4-data": {
+      "url": "https://documentation.espressif.com/esp32-p4_datasheet_en.pdf#page=90",
+      "kind": "vendor",
+      "locator": "ESP32-P4 数据手册，复位电压与 §5.5 ADC 测量条件，按实际修订复查",
+      "rights": "原厂公开资料，仅引用并独立归纳"
+    },
+    "q-divider": {
+      "url": "https://github.com/2160763843a-cpu/qingpingdiao-eda/blob/bc4c236b6007629763c34d5c9c8a70708dd3a5c3/tests/test_firmware_bom.py#L149-L182",
+      "kind": "example",
+      "locator": "L149–182，改上臂电阻后重新计算分压比和量程",
+      "blob": "9cb861fdb3072402e40dc7d5e42cfacf7fac673c",
+      "rights": "MIT，仅归纳"
+    },
+    "q-eco": {
+      "url": "https://github.com/2160763843a-cpu/qingpingdiao-eda/blob/bc4c236b6007629763c34d5c9c8a70708dd3a5c3/src/qingpingdiao/analysis/firmware_cal.py#L751-L798",
+      "kind": "example",
+      "locator": "L751–798，分压上下臂匹配，存在多个候选时须复核",
+      "blob": "c2102e076434ce173795ab5d8d4260d140b0e3c2",
+      "rights": "MIT，仅归纳"
+    },
+    "p4-adc": {
+      "url": "https://docs.espressif.com/projects/esp-idf/en/v5.5.2/esp32p4/api-reference/peripherals/adc_calibration.html",
+      "kind": "vendor",
+      "locator": "ESP-IDF v5.5.2，ESP32-P4，ADC 校准配置及 adc_cali_raw_to_voltage",
+      "rights": "原厂公开资料，仅引用并独立归纳"
     }
   },
   "cards": [
@@ -419,6 +540,103 @@
         "eye"
       ],
       "test": "test_hardware_flow.py::test_stale_and_tampered_evidence"
+    },
+    {
+      "id": "alias-groups",
+      "stages": [
+        "schematic",
+        "pcb"
+      ],
+      "topic": "项目对读 别名 同网 分网 端点",
+      "question": "从原理图导出到 PCB，很多网名变了，网数没变。怎样区分改名、断网和短接？",
+      "answer": "按版本核独立脚表，单列缺脚、多脚、重复脚和未分配脚。对已连接脚按完整端点集合双向映射，逐网找一对多和多对一。一对一仍要核名称绑定的约束。",
+      "counterexample": "KB84 两份记录中 222 组有 188 组名称不同而成员相同。反过来，两个网即使成员数量相同也可能互换了某两脚。",
+      "limit": "关联测试只查等规模网络交换的精确脚表差异。别名需单独裁决，分组一致也不证明铜连通。",
+      "sources": [
+        "kb-compare",
+        "kb-net",
+        "kb-evidence",
+        "lc-compare",
+        "le-pins"
+      ],
+      "test": "test_hardware_flow.py::test_swapped_equal_size_nets"
+    },
+    {
+      "id": "i2c-end",
+      "stages": [
+        "architecture",
+        "schematic"
+      ],
+      "topic": "项目对读 I²C 上拉 串阻",
+      "question": "SDA 上识别到一个 4.7 kΩ 电阻。能勾选上拉通过吗？",
+      "answer": "追另一端、电源域、装配和隔离状态，再计算有效上拉与最坏工况上下界。例中 200 pF、300 ns 的上界约 1.77 kΩ。",
+      "counterexample": "串阻和下拉也可能碰到 SDA。多模块并联则可能令等效阻值过低。",
+      "limit": "关联测试只示范器件另一端接错。电容、漏电、上升时间和灌电流另核。",
+      "sources": [
+        "le-r",
+        "le-test",
+        "i2c-ti"
+      ],
+      "test": "test_pin_relations.py::test_wrong_return"
+    },
+    {
+      "id": "via-denominator",
+      "stages": [
+        "pcb",
+        "release"
+      ],
+      "topic": "项目对读 回流 地孔 筛查 样本",
+      "question": "213 个非地孔里 120 个距某地孔不超过 1 mm，摘要列出 20 个待查。能照摘要补 20 个地孔吗？",
+      "answer": "先取全量 93 项，按信号、电源分组。逐点核参考网络、孔的跨层范围和铜连通，再决定要不要调整。不同地网不能随意短接。",
+      "counterexample": "两层各有一个近孔，却没有同一过孔连接两边的有效参考铜。跨参考网络时还要核回流路径。",
+      "limit": "1 mm 是案例的筛选条件。关联测试只检查局部铜连通，不能证明整板阻抗。",
+      "sources": [
+        "m-return",
+        "m-audit",
+        "m-via",
+        "usb"
+      ],
+      "test": "test_return_corridor.py::test_two_different_ground_vias"
+    },
+    {
+      "id": "switch-state",
+      "stages": [
+        "brief",
+        "architecture",
+        "prototype"
+      ],
+      "topic": "项目对读 关机 外接供电 复位",
+      "question": "设备关机时插着调试器，重新拨动开关后能下载，能证明无电池冷启动吗？",
+      "answer": "列开关命令和实测电轨两个字段。分别记录初始电源、接入顺序、复位释放、启动标志和撤源结果，核外设供电与掉电状态。",
+      "counterexample": "外部供电让板子从未真正掉电，按复位后能启动也不等于冷启动。",
+      "limit": "关联测试区分计划和验收。逻辑供电模型与下载日志不能证明反向电流、上电时序或复位电压合格。",
+      "sources": [
+        "l-backfeed",
+        "l-switch",
+        "p4-reset",
+        "p4-data"
+      ],
+      "test": "test_hardware_flow.py::test_hardware_init_and_stage_boundaries"
+    },
+    {
+      "id": "adc-divider",
+      "stages": [
+        "schematic",
+        "prototype",
+        "release"
+      ],
+      "topic": "项目对读 分压 ADC 固件 标定",
+      "question": "理想采样分压上臂从 20 kΩ 改成 16 kΩ，下臂仍为 10 kΩ。输入 4.00 V，旧固件仍按三倍换算，读数多少？",
+      "answer": "约 4.62 V，偏高约 15.38%。新倍数为 2.6。把固件配置、告警门限和测量验证一起纳入改版。",
+      "counterexample": "网表逐脚没变，但传递关系已变。遇到反馈、开关或额外并联支路，两个电阻的简式可能失效。",
+      "limit": "关联测试仅核值变化能独立于网表变化。数值例假设无负载、引脚电压已正确校准且不饱和。",
+      "sources": [
+        "q-divider",
+        "q-eco",
+        "p4-adc",
+        "p4-data"
+      ],
+      "test": "test_hardware_flow.py::test_changes_without_net_difference"
     }
   ]
 }

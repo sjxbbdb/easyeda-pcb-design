@@ -13,6 +13,12 @@
 | 转接板或裸屏 | 原转接板上还有哪些功能、背光拓扑、屏/FPC/座三个实物规格 | 供电、缓冲、背光、插合与外形、显示驱动 |
 | 两层或四层 | 最密端口能否扇出、连续参考、阻抗、峰值电流、密度和报价 | 叠层、过孔、板厂参数、成本和交付检查 |
 
+### 把关机命令和实际断电分两列
+
+[Litz 的供电模型](https://github.com/Litz-Sim/litz/blob/74233fed370dda0adfbe9c6047aaedb00f285901/crates/litz-board/src/runtime.rs#L3734-L3753)和[双板测试](https://github.com/Litz-Sim/litz/blob/74233fed370dda0adfbe9c6047aaedb00f285901/crates/litz-board/tests/multi_board.rs#L330-L358)给出一个反例。板 B 自己的开关关闭，仍可从板 A 获电。列出允许出现的 USB、电池、调试器、外设供电组合与插拔先后，逐项记录开关命令、可能通路、负载脚实压、复位状态、启动标记和撤去外源后的状态。查原厂允许的供电方向、掉电 I/O、反向隔离和注入限制。逻辑模型无法确认反灌电流或安全性。
+
+最低覆盖关机接入外源、无电池冷启动、先启动再接调试器、撤去外源和复电。按产品实际能力选用，手册禁止的组合只审图并检查防护。以 ESP32-P4 为例，按[芯片手册](https://documentation.espressif.com/esp32-p4_datasheet_en.pdf#page=90)和[上电复位指南](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32p4/schematic-checklist-esp32p4.html)核供电稳定与 CHIP_PU 释放的先后。区分上电启动与复位后启动。
+
 ## 先算预算，再冻结主器件
 
 1. **电源。** 从电池、USB 等每个源画到负载，分别算供电、充电、并行和切换。按电源轨和工况记录典型、最大、峰值持续时间和依据。开关级输入电流可先按 `Σ(Vout × Iout)/(Vin × η)`，计入未包含在效率内的静态消耗。LDO 输入电流近似负载加地脚电流，功耗考虑压差和地脚电流。不要把不同电压的 mA 直接相加。上游公共段合并并发电流，不把互斥峰值叠加，也不重复计入级联负载。

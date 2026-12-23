@@ -2,6 +2,12 @@
 
 分流基准电流窗口和多路汇流前的反灌检查见[电源实战](specialties.md#电源与原理图)。
 
+## 先分清供电、检测和控制
+
+查原厂引脚表及推荐电路，把每条候选电源从实际输出脚沿器件追到负载供电脚。给开关节点、采样、使能、状态和按键单列角色。遇到含电压的网名、EDA 电源标识或已有对地电容，仍要核实引脚。即使没有电源标识，也要追查稳压器或功率电感输出侧的实际负载。
+
+[清平调的分类实现](https://github.com/2160763843a-cpu/qingpingdiao-eda/blob/bc4c236b6007629763c34d5c9c8a70708dd3a5c3/src/qingpingdiao/analysis/topology.py#L616-L635)和[回归样例](https://github.com/2160763843a-cpu/qingpingdiao-eda/blob/bc4c236b6007629763c34d5c9c8a70708dd3a5c3/tests/test_pdn_and_thermal_ux.py#L189-L232)提供了反例。PWRKEY、5V_PG、VBUS_DET 在样例里承担控制或检测。不能按供电轨批量补去耦。另查这些引脚自己的上拉、滤波、电平和时序要求，已有 RC 也不能据此删除。
+
 ## 每个功能块都要回答
 
 1. 它满足哪条需求或哪项原厂约束，在哪些模式有效。能删时列删除后的功能、启动、保护、诊断及工艺影响。
@@ -32,6 +38,14 @@
 用[地址核查脚本](../scripts/i2c_addresses.py)运行 `python3 -B scripts/i2c_addresses.py 工况.json`，只读核对**已整理的证据**。每个普通 7 位目标一行对象，放进一个 JSON 数组。写明唯一位号 ref、型号 mpn、同时可见总线段 bus、手册出处 source、图注或抓包定位 observation、允许地址 allowed7 数组、依据绑带选中的 selected7（不明用 null）、选中依据 selection_source。固定单地址可留 selected7 为 null。form 必须明确为 addr7、write8 或 read8，value 为原值，所有数值用 JSON 整数或带 0x 前缀的十六进制字符串。未知格式先查来源。0 为给定数据一致，1 为存在差异、潜在冲突或选址未决，2 为输入不合要求。测试输入见[正反例](../tests/test_i2c_addresses.py)。不支持十位寻址、保留段、广播或同一位号多地址。参照 [NXP UM10204 §3.1.12](https://www.nxp.com/docs/en/user-guide/UM10204.pdf#page=16)。脚本不核验来源真伪、物理线路、电平或实际应答。
 
 [黄山派课堂 02:07](https://www.bilibili.com/video/BV15o1rBsEtG/?p=1&t=127)的注释写 0xD2。[公开图 U13](https://wiki.lckfb.com/storage/images/zh-hans/hspi-sf32lb52/lckfb-hspi-sf32lb52/sensor/sensor_20250609_151738.png) 把 LSM6DS3TR-C 的 SDO/SA0 接地、CS 接高。[ST 表 13](https://www.st.com/resource/en/datasheet/lsm6ds3tr-c.pdf#page=40) 对应 7 位 0x6A、写 0xD4、读 0xD5。即使把 0xD2 当成写字节，解码也只有 0x69。图注问题单列，不据此推断硬件失效。
+
+### I2C 上拉先核两端再算阻值
+
+分别从 SDA、SCL 追到电阻另一端，按装配版本和电源状态确认它接的是有效且兼容的上拉电源。串阻、下拉和未装件分列。主板、模组或内部上拉仅在确实同时接在同一段、同电源且模型允许时并联计算。分段开关或电平转换器按实际型号和工况处理。[插件筛选](https://github.com/Litz-Sim/litz-easyeda/blob/de9cb2c39701df2f29a41b5769f43e5dade00bbd/src/health.ts#L208-L248)只检查某一端是否碰到总线，[测试建议值](https://github.com/Litz-Sim/litz-easyeda/blob/de9cb2c39701df2f29a41b5769f43e5dade00bbd/tests/advanced.test.ts#L184-L239)不能直接写回。
+
+仅对普通电阻上拉、集总 RC 和相应 30%～70% 上升时间定义，逐一核各驱动器保证的低电平和灌电流。下界取各器件要求中最严格者，上界由最大允许上升时间及最坏总线电容给出。核电阻容差、漏电与接口电压。区间为空时重新检查速率、负载和分段，不能硬套常用值。
+
+[TI SLVA689A 第 4 节](https://www.ti.com/lit/an/slva689/slva689.pdf#page=5)取 3.3 V、200 pF、300 ns、0.4 V 和 3 mA。下界 (3.3 − 0.4)/0.003 ≈ 967 Ω，上界 300 ns/(0.8473 × 200 pF) ≈ 1.77 kΩ。4.7 kΩ 在该例约 796.5 ns，超出上限。这是条件算例。实际板按原厂参数重算，并在最不利装配下量上升时间和低电平。
 
 ## 跨页信号示例
 

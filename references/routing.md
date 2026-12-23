@@ -48,6 +48,14 @@
 | 屏幕与音频 | 屏时钟、数据和片选随 FPC 次序，先看缓冲器两侧方向。背光回路紧凑。I²S 先时钟再数据，共享时钟检查分支。D 类桥接输出两线并行缩小回路，均不接地 | 声孔 NPTH 和密封区无器件遮挡。区分有意耦合和意外平行。3W 仅作筛查，结合边沿、共行长度、终端、间距、邻近参考和负载判断 |
 | L4 及换层 | 逐段标最近相邻层的实际网络。优先避免快信号跨电源面分割。可改层、移动分界、重选孔或局部规划有可靠地连接的参考区 | 两侧均参考地时在换层旁安排回流地孔。参考面从电源变为地时核对附近跨参考的去耦和真实回路。孤立地孔无法跨接不同电源域。中心线和整条铜带投影都要看 |
 
+### 比较两版走线前先核统计口径
+
+先冻结导出版本、层和图元范围、单位、坐标和舍入方式、规则阈值、评分版本及分项。任何一边没有版本，都要核原始分项或用同一方法重算。线长、拐角、短段、过孔和回流分开列。总分不能抵消一处实际断网、参考中断或工艺风险。
+
+- [回流距离示例](https://github.com/staystrongluo-eng/lceda-layout-skill/blob/8ae211422cc296a98d94315be5f0fe1424819390/tools/route_score.py#L258-L276)把几个地名合在一起筛查。要先认定过渡前后的参考层和网络，再确认候选孔跨到相应层、焊环实际接触且铜区连通。电源过孔与信号过孔分组，不能为追求近孔比例盲目打孔或短接不同地。用途未明的候选保留待查。
+- 用总数减满足条件数，与未通过对象的唯一 ID 清单核对。[Board2 归档统计](https://github.com/staystrongluo-eng/lceda-layout-skill/blob/8ae211422cc296a98d94315be5f0fe1424819390/cases/case4_foc_board2/expected/audit.json)中 213 个非地孔有 120 个落在该例的 1 mm 内。[明细只展示 20 个](https://github.com/staystrongluo-eng/lceda-layout-skill/blob/8ae211422cc296a98d94315be5f0fe1424819390/tools/route_score.py#L516-L525)，而[完整表](https://github.com/staystrongluo-eng/lceda-layout-skill/blob/8ae211422cc296a98d94315be5f0fe1424819390/cases/case4_foc_board2/expected/return-via-review.csv)含 93 个待查对象。样例阈值不可通用。缺清单时标明未覆盖数量，不逐条销项。
+- 归档报告的 7 个计分项与[当前计算实现](https://github.com/staystrongluo-eng/lceda-layout-skill/blob/8ae211422cc296a98d94315be5f0fe1424819390/tools/route_score.py#L460-L485)列出的 11 项不同。使用归档时标明历史口径，缺失字段不可填零。比如[逐段长度保留四位小数](https://github.com/staystrongluo-eng/lceda-layout-skill/blob/8ae211422cc296a98d94315be5f0fe1424819390/tools/epru_reader.py#L391-L408)和最后才舍入可能得到不同的整板总长。先统一口径再判铜形变化。
+
 ## 泪滴与静态补铜
 
 记录线到焊盘、线到过孔、线宽变化和分叉的图元关系。删除走线前记录原生泪滴、关联端点和附近固定铜。删改后核对每个原生泪滴的引用是否仍存在、同网且同层或贯通。再对制造铜形检查旧铜、孤岛、异网最小间隙和是否意外跨接。线条形泪滴、原生 TEARDROP 和静态 FILL 分开登记。普通走线不能重复叠画冒充加宽。局部补铜仅在需要特殊变宽或避空形状时使用，绑定同一网络，记录边界和维护方式。修改接口后必须同步处理。动态铺铜还要复核实际填充和负片极性。
